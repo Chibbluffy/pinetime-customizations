@@ -1,0 +1,15 @@
+diff --git a/src/components/datetime/DateTimeController.cpp b/src/components/datetime/DateTimeController.cpp
+index 2ef0ef22..4ae77db6 100644
+--- a/src/components/datetime/DateTimeController.cpp
++++ b/src/components/datetime/DateTimeController.cpp
+@@ -104,7 +104,9 @@ void DateTime::UpdateTime(uint32_t systickCounter, bool forceUpdate) {
+   currentDateTime += std::chrono::seconds(correctedDelta);
+   uptime += std::chrono::seconds(correctedDelta);
+ 
+-  std::time_t currentTime = std::chrono::system_clock::to_time_t(currentDateTime);
++  // macOS libc++ requires system_clock::duration precision; cast away nanoseconds.
++  std::time_t currentTime = std::chrono::system_clock::to_time_t(
++    std::chrono::time_point_cast<std::chrono::system_clock::duration>(currentDateTime));
+   localTime = *std::localtime(&currentTime);
+ 
+   auto minute = Minutes();

@@ -1,0 +1,22 @@
+# Upstream clones (cloned by scripts/setup.sh, not tracked here)
+infinitime/upstream/
+gadgetbridge/upstream/
+
+# Build artifacts
+infinitime/build*/
+*.zip
+*.hex
+*.elf
+*.bin
+
+# Android
+*.apk
+*.aab
+.gradle/
+gadgetbridge/build/
+
+# Python venv (created by scripts/sim.sh)
+.venv/
+
+# macOS
+.DS_Store

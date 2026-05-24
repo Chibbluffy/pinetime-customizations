@@ -1,0 +1,15 @@
+diff --git a/main.cpp b/main.cpp
+index 2db675f..9962d68 100644
+--- a/main.cpp
++++ b/main.cpp
+@@ -1123,6 +1123,10 @@ int main(int argc, char** argv) {
+   Framework fw(fw_status_window_visible, 240, 240);
+ 
+   while (1) {
++    // Pump OS (Cocoa on macOS) events on the main thread. sdl_event_handler
++    // runs in the DisplayApp worker thread and uses SDL_PeepEvents to drain
++    // this queue without making any Cocoa calls itself.
++    SDL_PumpEvents();
+     fw.handle_keys(); // key event polling
+     fw.handle_touch_and_button();
+     fw.refresh();

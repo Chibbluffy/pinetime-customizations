@@ -1,5 +1,6 @@
-# Upstream clones (cloned by scripts/setup.sh, not tracked here)
+# Upstream clones and simulator (cloned by scripts/setup.sh, not tracked here)
 infinitime/upstream/
+infinitime/sim/
 gadgetbridge/upstream/
 
 # Build artifacts
@@ -17,6 +18,9 @@ gadgetbridge/build/
 
 # Python venv (created by scripts/sim.sh)
 .venv/
+
+# Simulator runtime data
+spiNorFlash.raw
 
 # macOS
 .DS_Store
